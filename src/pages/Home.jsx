@@ -1,13 +1,25 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, MapPin, Terminal } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, MapPin, Terminal, Compass } from 'lucide-react';
 import { featuredProjects, otherProjects } from '../data/projects';
 import { internships } from '../data/internships';
 import SectionHeading from '../components/SectionHeading';
 import ProjectCard from '../components/ProjectCard';
 import InternshipCard from '../components/InternshipCard';
+import TechnicalSkills from '../components/TechnicalSkills';
+import Achievements from '../components/Achievements';
 import { getAboutProfilePhoto } from '../utils/profilePhoto';
 import { usePageTitle } from '../hooks/usePageTitle';
 import './Home.css';
+
+const homeInterests = [
+  'Backend Development',
+  'Software Engineering',
+  'REST APIs',
+  'Databases',
+  'Problem Solving',
+  'Cybersecurity',
+  'Building Practical Applications',
+];
 
 export default function Home() {
   const profilePhoto = getAboutProfilePhoto();
@@ -86,10 +98,9 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Curated Portrait / Studio Frame + Subtle Backend System Note */}
+          {/* Curated Portrait Frame + Subtle Backend System Note */}
           <aside className="hero-visual" aria-label="Developer profile and system motif">
             <div className="portrait-frame">
-              {/* Replace src with a personal headshot when ready */}
               <img
                 src={profilePhoto.src}
                 alt="Portrait of Gokila P."
@@ -123,12 +134,70 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 01 / Selected Work */}
+      {/* 1. About Me */}
+      <section id="about-me" className="home-section home-section-tinted home-about-band">
+        <div className="container">
+          <div className="about-preview-grid">
+            <div className="about-preview-copy">
+              <SectionHeading
+                eyebrow="01 / THE PERSON BEHIND THE PROJECTS"
+                title="A little about me."
+              />
+              <p className="about-preview-text">
+                I&rsquo;m a Computer Science and Engineering student who enjoys building
+                software and understanding what happens behind the interface. I&rsquo;m
+                particularly interested in backend development, databases, APIs and problem solving.
+              </p>
+              <p className="about-preview-text">
+                I like learning by building. Whether I&rsquo;m exploring a new technology or
+                collaborating on a project, I enjoy turning ideas into working applications
+                and improving them through practical experience.
+              </p>
+              <Link to="/about" className="btn btn-secondary about-more-btn">
+                <span>Read More About Me</span>
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+
+            <div className="about-preview-aside">
+              <div className="home-interests-card">
+                <span className="font-mono archive-label">AREAS OF INTEREST</span>
+                <ul className="home-interests-list">
+                  {homeInterests.map((item) => (
+                    <li key={item} className="home-interest-chip">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="home-about-note">
+                <div className="home-note-head font-mono">
+                  <Compass size={14} />
+                  <span>ALWAYS LEARNING. ALWAYS BUILDING.</span>
+                </div>
+                <p>
+                  Focused on clean API design, dependable data modeling, and turning real
+                  operational workflows into clear software.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Technical Skills */}
+      <TechnicalSkills noTopBorder />
+
+      {/* 3. Achievements & Recognition */}
+      <Achievements />
+
+      {/* 4. Projects */}
       <section id="selected-work" className="home-section">
         <div className="container">
           <div className="section-top-row">
             <SectionHeading
-              eyebrow="01 / SELECTED WORK"
+              eyebrow="02 / SELECTED WORK"
               title="A few things I've built & explored."
               subtitle="A collection of things I've built, explored and contributed to."
             />
@@ -169,52 +238,32 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 02 / About & Internships Preview */}
-      <section className="home-section home-section-tinted">
+      {/* 5. Experience */}
+      <section id="experience" className="home-section home-section-tinted">
         <div className="container">
-          <div className="about-preview-grid">
-            <div className="about-preview-copy">
-              <SectionHeading
-                eyebrow="02 / THE PERSON BEHIND THE PROJECTS"
-                title="A little about me."
-              />
-              <p className="about-preview-text">
-                I&rsquo;m a Computer Science and Engineering student who enjoys building
-                software and understanding what happens behind the interface. I&rsquo;m
-                particularly interested in backend development, databases, APIs and problem solving.
-              </p>
-              <p className="about-preview-text">
-                I like learning by building. Whether I&rsquo;m exploring a new technology or
-                collaborating on a project, I enjoy turning ideas into working applications
-                and improving them through practical experience.
-              </p>
-              <Link to="/about" className="btn btn-secondary about-more-btn">
-                <span>Read More About Me</span>
-                <ArrowRight size={15} />
-              </Link>
-            </div>
+          <div className="section-top-row">
+            <SectionHeading
+              eyebrow="03 / EXPERIENCE"
+              title="Practical internships."
+              subtitle="Hands-on engineering and data work — select either card to view full details."
+            />
+          </div>
 
-            <div className="about-preview-experience">
-              <div className="experience-subhead">
-                <span className="font-mono archive-label">INTERNSHIP EXPERIENCE</span>
-              </div>
-              <div className="internship-stack">
-                {internships.map((item) => (
-                  <InternshipCard key={item.id} internship={item} />
-                ))}
-              </div>
-            </div>
+          <div className="experience-grid">
+            {internships.map((item) => (
+              <InternshipCard key={item.id} internship={item} />
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 03 / Say Hello */}
-      <section className="home-section">
+      {/* 6. Contact */}
+      <section id="contact" className="home-section">
         <div className="container">
           <div className="contact-banner">
             <div className="contact-banner-copy">
               <SectionHeading
-                eyebrow="03 / SAY HELLO"
+                eyebrow="04 / SAY HELLO"
                 title="Let's connect."
                 subtitle="Have an interesting idea, a project to discuss, or an opportunity to collaborate? I'd love to hear from you."
               />

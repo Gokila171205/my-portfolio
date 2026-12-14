@@ -1,4 +1,4 @@
-import { Github, Linkedin, Code2, ArrowUpRight, MapPin, Mail } from 'lucide-react';
+import { Github, Linkedin, Code2, ArrowUpRight, MapPin, Mail, Phone } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import { usePageTitle } from '../hooks/usePageTitle';
 import './Contact.css';
@@ -90,6 +90,16 @@ export default function Contact() {
               LOCATION
             </span>
             <p className="meta-strip-value">Chennai, Tamil Nadu, India</p>
+          </div>
+
+          <div className="meta-strip-item">
+            <span className="meta-strip-label font-mono">
+              <Phone size={13} />
+              PHONE
+            </span>
+            <a href="tel:+917200953821" className="meta-strip-value meta-strip-link font-mono">
+              +91 7200953821
+            </a>
           </div>
 
           <div className="meta-strip-item">

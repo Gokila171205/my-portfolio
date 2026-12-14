@@ -1,0 +1,217 @@
+.achievements-section {
+  padding-block: clamp(3.5rem, 6vw, 5.25rem);
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.achievements-section.no-top-border {
+  border-top: none;
+}
+
+.achievements-header {
+  margin-bottom: 2.25rem;
+}
+
+.achievements-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.achievement-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.65rem 1.75rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-med), transform var(--transition-med),
+    box-shadow var(--transition-med);
+}
+
+.achievement-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Prominent Winner Card */
+.achievement-card.is-featured {
+  padding: 1.9rem 2rem;
+  border-color: rgba(154, 107, 22, 0.28);
+  background-color: var(--bg-card);
+}
+
+.achievement-card.is-featured:hover {
+  border-color: rgba(154, 107, 22, 0.5);
+}
+
+.achievement-featured-main {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.achievement-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.achievement-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.achievement-icon-box.is-featured {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background-color: #fbf3e2;
+  color: #9a6b16;
+  border: 1px solid rgba(154, 107, 22, 0.22);
+}
+
+.achievement-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.achievement-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.15rem;
+}
+
+.achievement-org {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.achievement-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.55rem;
+  line-height: 1.15;
+  color: var(--ink-primary);
+}
+
+.achievement-card.is-featured .achievement-title {
+  font-size: 1.95rem;
+}
+
+.achievement-desc {
+  margin: 0.2rem 0 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+/* Recognition Badges */
+.achievement-recognition-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+.achievement-card[data-tone='winner'] .achievement-recognition-pill {
+  background-color: #fbf3e2;
+  color: #8a5d0e;
+  border-color: rgba(154, 107, 22, 0.28);
+}
+
+/* Subtle J.P. Morgan Corporate Accent */
+.achievement-card[data-tone='jpmorgan'] .achievement-icon-box {
+  background-color: #eef1f5;
+  color: #24364d;
+  border: 1px solid rgba(36, 54, 77, 0.18);
+}
+
+.achievement-card[data-tone='jpmorgan'] .achievement-org {
+  color: #6f5534;
+}
+
+.achievement-card[data-tone='jpmorgan'] .achievement-recognition-pill {
+  background-color: #f4efe8;
+  color: #6f5534;
+  border-color: rgba(111, 85, 52, 0.28);
+}
+
+/* NPTEL Meta List */
+.achievement-meta-list {
+  margin: auto 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.achievement-meta-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.achievement-meta-item dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.achievement-meta-item dd {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+@media (max-width: 960px) {
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .achievement-featured-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .achievement-card.is-featured {
+    padding: 1.5rem;
+  }
+}
