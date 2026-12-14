@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E1F1F2" />
+      <stop offset="55%" stop-color="#D2EAEB" />
+      <stop offset="100%" stop-color="#C2E0E4" />
+    </linearGradient>
+    <linearGradient id="riverGrad" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#0E7490" stop-opacity="0.22" />
+      <stop offset="50%" stop-color="#0891B2" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0.25" />
+    </linearGradient>
+    <linearGradient id="tankGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0891B2" />
+      <stop offset="100%" stop-color="#0F4C5C" />
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0F4C5C" flood-opacity="0.14" />
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1280" height="800" fill="url(#bgGrad)" />
+
+  <!-- Subtle Hydrological Topographic Contours -->
+  <g fill="none" stroke="#0E7490" stroke-opacity="0.14" stroke-width="2">
+    <path d="M -60 190 C 180 120, 340 270, 580 200 C 810 130, 990 250, 1340 160" />
+    <path d="M -60 250 C 200 185, 360 330, 610 255 C 840 185, 1020 310, 1340 220" />
+    <path d="M -60 320 C 220 265, 400 395, 650 315 C 880 245, 1060 370, 1340 290" />
+    <path d="M -60 510 C 170 460, 380 580, 640 500 C 900 420, 1080 540, 1340 470" />
+    <path d="M -60 585 C 190 540, 410 645, 670 570 C 920 495, 1110 610, 1340 545" />
+    <path d="M -60 660 C 220 620, 440 715, 700 645 C 940 580, 1130 680, 1340 625" />
+  </g>
+
+  <!-- Sculpted Terrain Basins -->
+  <path d="M -40 430 C 180 350, 360 470, 560 410 C 760 350, 960 450, 1320 360 L 1320 490 C 980 570, 770 470, 560 530 C 350 590, 170 480, -40 540 Z" fill="url(#riverGrad)" />
+  <path d="M -40 455 C 180 390, 360 495, 565 440 C 770 385, 965 475, 1320 400" fill="none" stroke="#0891B2" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="10 8" />
+
+  <!-- Subtle Engineering Grid Dots -->
+  <g fill="#0F4C5C" fill-opacity="0.12">
+    <circle cx="140" cy="120" r="2.5" /><circle cx="240" cy="120" r="2.5" /><circle cx="340" cy="120" r="2.5" />
+    <circle cx="940" cy="120" r="2.5" /><circle cx="1040" cy="120" r="2.5" /><circle cx="1140" cy="120" r="2.5" />
+    <circle cx="140" cy="690" r="2.5" /><circle cx="240" cy="690" r="2.5" /><circle cx="340" cy="690" r="2.5" />
+    <circle cx="940" cy="690" r="2.5" /><circle cx="1040" cy="690" r="2.5" /><circle cx="1140" cy="690" r="2.5" />
+  </g>
+
+  <!-- Main Water Distribution Pipelines -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Pipe shadow -->
+    <path d="M 310 385 L 490 270 L 640 270 L 790 385 L 980 265" stroke="#0F4C5C" stroke-opacity="0.18" stroke-width="14" />
+    <path d="M 490 270 L 490 545 L 720 595 L 970 520" stroke="#0F4C5C" stroke-opacity="0.18" stroke-width="14" />
+    <!-- Primary pipelines -->
+    <path d="M 310 385 L 490 270 L 640 270 L 790 385 L 980 265" stroke="#0F4C5C" stroke-width="7" />
+    <path d="M 490 270 L 490 545 L 720 595 L 970 520" stroke="#0F4C5C" stroke-width="7" />
+    <path d="M 640 270 L 640 420 L 790 385" stroke="#0E7490" stroke-width="5" />
+    <!-- Animated flow center dashed line -->
+    <path d="M 310 385 L 490 270 L 640 270 L 790 385 L 980 265" stroke="#5EEAD4" stroke-width="2.5" stroke-dasharray="10 12" />
+    <path d="M 490 270 L 490 545 L 720 595 L 970 520" stroke="#5EEAD4" stroke-width="2.5" stroke-dasharray="10 12" />
+  </g>
+
+  <!-- Central Overhead Reservoir / Pump Hub -->
+  <g transform="translate(565, 195)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="150" height="150" rx="28" fill="#FFFFFF" stroke="#0E7490" stroke-width="2.5" />
+    <!-- Outer Water Quality Telemetry Rings -->
+    <circle cx="75" cy="75" r="54" fill="none" stroke="#E0F2FE" stroke-width="9" />
+    <circle cx="75" cy="75" r="54" fill="none" stroke="#0891B2" stroke-width="9" stroke-dasharray="235 340" stroke-linecap="round" transform="rotate(-90 75 75)" />
+    <circle cx="75" cy="75" r="40" fill="url(#tankGrad)" />
+    <!-- Clean stylized water droplet -->
+    <path d="M 75 52 C 75 52, 59 71, 59 82 C 59 91, 66 98, 75 98 C 84 98, 91 91, 91 82 C 91 71, 75 52, 75 52 Z" fill="#E0F2FE" />
+    <path d="M 67 82 C 67 87, 71 91, 76 91" fill="none" stroke="#0891B2" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  <!-- Village Cluster Node 1 (Top Left - Elevated Reservoir) -->
+  <g transform="translate(240, 325)" filter="url(#softShadow)">
+    <circle cx="65" cy="60" r="64" fill="#FFFFFF" stroke="#0F4C5C" stroke-width="2.5" />
+    <circle cx="65" cy="60" r="46" fill="#ECFEFF" stroke="#0891B2" stroke-width="2" />
+    <!-- Three minimalist village roofs -->
+    <polygon points="39,73 53,58 67,73" fill="#D97706" />
+    <rect x="44" y="73" width="18" height="14" rx="2" fill="#F59E0B" />
+    <polygon points="62,67 78,49 94,67" fill="#0F4C5C" />
+    <rect x="68" y="67" width="20" height="20" rx="2" fill="#0E7490" />
+    <circle cx="65" cy="36" r="6" fill="#10B981" />
+  </g>
+
+  <!-- Pump Calibration Station (Middle Junction) -->
+  <g transform="translate(442, 222)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="96" height="96" rx="20" fill="#0F4C5C" />
+    <circle cx="48" cy="48" r="26" fill="none" stroke="#5EEAD4" stroke-width="3" />
+    <circle cx="48" cy="48" r="10" fill="#F59E0B" />
+    <line x1="48" y1="14" x2="48" y2="26" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round" />
+    <line x1="48" y1="70" x2="48" y2="82" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round" />
+    <line x1="14" y1="48" x2="26" y2="48" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round" />
+    <line x1="70" y1="48" x2="82" y2="48" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  <!-- Water Quality Sensor Node (Center-Right) -->
+  <g transform="translate(730, 325)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="120" height="120" rx="24" fill="#FFFFFF" stroke="#0891B2" stroke-width="2.5" />
+    <circle cx="60" cy="60" r="38" fill="#F0FDFA" stroke="#14B8A6" stroke-width="3" />
+    <!-- 3 Quality indicator bars (pH, turbidity, chlorine) -->
+    <rect x="39" y="56" width="10" height="24" rx="4" fill="#0E7490" />
+    <rect x="55" y="42" width="10" height="38" rx="4" fill="#14B8A6" />
+    <rect x="71" y="50" width="10" height="30" rx="4" fill="#F59E0B" />
+  </g>
+
+  <!-- Village Cluster Node 2 (Top Right) -->
+  <g transform="translate(918, 200)" filter="url(#softShadow)">
+    <circle cx="64" cy="64" r="58" fill="#FFFFFF" stroke="#0F4C5C" stroke-width="2.5" />
+    <circle cx="64" cy="64" r="42" fill="#ECFEFF" />
+    <rect x="38" y="64" width="22" height="18" rx="3" fill="#0E7490" />
+    <polygon points="34,64 49,49 64,64" fill="#0F4C5C" />
+    <rect x="66" y="58" width="24" height="24" rx="3" fill="#F59E0B" />
+    <polygon points="62,58 78,42 94,58" fill="#D97706" />
+  </g>
+
+  <!-- Operator Valve & Supply Node (Bottom Left) -->
+  <g transform="translate(435, 492)" filter="url(#softShadow)">
+    <circle cx="55" cy="55" r="52" fill="#FFFFFF" stroke="#0E7490" stroke-width="2.5" />
+    <circle cx="55" cy="55" r="34" fill="#0F4C5C" />
+    <path d="M 38 56 L 50 67 L 74 43" fill="none" stroke="#5EEAD4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Village Cluster Node 3 (Bottom Center) -->
+  <g transform="translate(665, 540)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="112" height="112" rx="56" fill="#FFFFFF" stroke="#D97706" stroke-width="2.5" />
+    <circle cx="56" cy="56" r="38" fill="#FEF3C7" />
+    <rect x="36" y="54" width="40" height="24" rx="4" fill="#0E7490" />
+    <polygon points="32,54 56,34 80,54" fill="#0F4C5C" />
+    <circle cx="56" cy="66" r="5" fill="#FDE68A" />
+  </g>
+
+  <!-- Monitoring Outpost Node (Bottom Right) -->
+  <g transform="translate(915, 468)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="108" height="108" rx="22" fill="#0F4C5C" />
+    <circle cx="54" cy="54" r="32" fill="#134E4A" stroke="#5EEAD4" stroke-width="2" />
+    <path d="M 34 62 Q 44 46, 54 54 T 74 44" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round" />
+    <circle cx="74" cy="44" r="5" fill="#5EEAD4" />
+  </g>
+
+  <!-- Subtle Junction Flow Dots -->
+  <g fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.5">
+    <circle cx="385" cy="336" r="7" />
+    <circle cx="490" cy="410" r="7" />
+    <circle cx="715" cy="328" r="7" />
+    <circle cx="885" cy="325" r="7" />
+    <circle cx="845" cy="558" r="7" />
+  </g>
+</svg>

@@ -1,0 +1,158 @@
+.about-page {
+  padding-top: clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.about-hero {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+  align-items: start;
+  padding-bottom: clamp(3rem, 6vw, 4.75rem);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.about-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  max-width: 62ch;
+}
+
+.about-prose p {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.about-sublabel {
+  margin: 0 0 0.85rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+.interests-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.interest-chip {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.88rem;
+  color: var(--ink-primary);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.about-personal-note {
+  padding: 1.35rem 1.5rem;
+  background-color: var(--bg-subtle);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.note-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.73rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 0.45rem;
+}
+
+.about-personal-note p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.about-portrait-card {
+  margin: 0;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.about-portrait-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.about-portrait-meta {
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.about-portrait-name {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.about-portrait-role {
+  margin: 0.15rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
+.about-portrait-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* Experience Section */
+.about-experience {
+  padding-top: clamp(3rem, 5.5vw, 4.75rem);
+}
+
+.about-exp-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.25rem;
+}
+
+.about-internship-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 860px) {
+  .about-hero {
+    grid-template-columns: 1fr;
+  }
+  .about-portrait-col {
+    max-width: 440px;
+  }
+  .about-internship-grid {
+    grid-template-columns: 1fr;
+  }
+}

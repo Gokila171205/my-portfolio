@@ -1,0 +1,158 @@
+.contact-page {
+  padding-top: clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.contact-header {
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 2.75rem;
+}
+
+.contact-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.45rem;
+}
+
+.contact-profile-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.75rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-med), transform var(--transition-med),
+    box-shadow var(--transition-med);
+}
+
+.contact-profile-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.profile-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.social-card-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.contact-profile-card:hover .social-card-icon {
+  background-color: var(--accent);
+  color: var(--bg-card);
+}
+
+.profile-card-index {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.profile-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.profile-card-body h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.95rem;
+  line-height: 1.1;
+  color: var(--ink-primary);
+}
+
+.social-handle {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
+.profile-card-desc {
+  margin: 0.5rem 0 0;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+.profile-card-foot {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  transition: color var(--transition-fast);
+}
+
+.contact-profile-card:hover .profile-card-foot {
+  color: var(--accent);
+}
+
+.social-arrow {
+  color: var(--ink-muted);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.contact-profile-card:hover .social-arrow {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+.contact-meta-strip {
+  margin-top: 2rem;
+  padding: 1.5rem 1.75rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.meta-strip-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.meta-strip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.meta-strip-value {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--ink-primary);
+  word-break: break-word;
+}
+
+@media (max-width: 900px) {
+  .contact-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-meta-strip {
+    grid-template-columns: 1fr;
+  }
+}
